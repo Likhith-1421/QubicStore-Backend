@@ -1,0 +1,59 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+ 
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model store {
+  id    Int    @id @default(autoincrement())
+  Name  String @unique
+  Qunatity  Int
+  Price String
+  expired DateTime?
+  
+  ItemsType String
+  ItemDiscreption String
+  PhotoUrl String
+}
+enum Role{
+  ADMIN
+  USER 
+}
+model user{
+    id    Int    @id @default(autoincrement())
+    password String 
+    email    String  @unique
+    role     Role   @default(USER)
+}
+model otp{
+    id    Int    @id @default(autoincrement())
+    Otp   String?   
+    email String 
+  
+    Verified Boolean @default(false)
+    expired DateTime?
+}
+
+model TableBooking{
+  id   String  @id @default(cuid())
+  Name String 
+  age  Int?
+  Mobile String
+  email  String @unique
+  Members Int
+  paymentStuatus Boolean @default(false)
+  bookingDate DateTime
+  createdat  DateTime @default(now())
+}
+
+
